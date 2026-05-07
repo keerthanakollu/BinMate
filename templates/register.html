@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}Register | BinMate{% endblock %}
+
+{% block content %}
+<h1>Create Account</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <ul class="flashes">
+    {% for category, message in messages %}
+      <li class="{{ category }}">{{ message }}</li>
+    {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+<form action="{{ url_for('register') }}" method="POST">
+    <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+    </div>
+    <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" minlength="6" required>
+    </div>
+    <button type="submit" class="action-btn">Register</button>
+</form>
+<div class="switch-link">
+    <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+</div>
+{% endblock %}

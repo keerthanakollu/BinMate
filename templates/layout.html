@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BinMate{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+    <style>
+        :root {
+            --primary-teal: #00796b;
+            --secondary-teal: #004d40;
+            --accent-green: #00c853;
+            --background-start: #e0f2f1;
+            --background-end: #b2dfdb;
+            --text-primary: #ffffff;
+            --text-secondary: #e0f2f1;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--background-start), var(--background-end));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .auth-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 77, 64, 0.1);
+            width: 100%;
+            max-width: 400px;
+            color: var(--secondary-teal);
+        }
+        .auth-card h1 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary-teal);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-sizing: border-box; /* Fixes padding issue */
+            font-family: 'Poppins', sans-serif;
+        }
+        .action-btn {
+            width: 100%;
+            background: var(--accent-green);
+            color: var(--secondary-teal);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+        .action-btn:hover {
+            transform: scale(1.02);
+        }
+        .switch-link {
+            text-align: center;
+            margin-top: 1rem;
+        }
+        .switch-link a {
+            color: var(--primary-teal);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .flashes {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1rem;
+        }
+        .flashes li {
+            padding: 0.8rem;
+            border-radius: 10px;
+            font-weight: 500;
+            text-align: center;
+        }
+        .flashes .danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .flashes .success {
+            background: #d4edda;
+            color: #155724;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-card">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
